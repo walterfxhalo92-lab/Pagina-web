@@ -1,0 +1,138 @@
+{% extends "turismo/base.html" %}
+
+{% block title %}Planifica tu viaje | Napo Mágico{% endblock %}
+
+{% block content %}
+
+<!-- 🟢 HERO -->
+<section class="hero">
+  <div class="container text-center">
+    <h1>Planifica tu viaje</h1>
+    <p>Clima, recomendaciones y tips para visitar Napo</p>
+  </div>
+</section>
+
+<!-- 📦 CONTENIDO -->
+<section class="section">
+  <div class="container">
+
+    <!-- 🧱 GRID PRINCIPAL -->
+    <div class="grid">
+
+      <!-- 🌤️ CLIMA -->
+      <div class="card" style="grid-column: span 6;">
+        <h3 style="margin-top:0;">Clima actual en Tena</h3>
+
+        {% if weather_error %}
+          <div class="alert alert-warning">{{ weather_error }}</div>
+        {% else %}
+          <div class="card" style="margin-top:12px;">
+            <strong>{{ ciudad }}</strong><br>
+            {{ temp }} °C — {{ description }}
+            <p style="margin:6px 0 0;color:var(--muted);">
+              Sensación {{ feels_like }} °C · Humedad {{ humidity }} %
+            </p>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- 🧭 FORM -->
+      <div class="card" style="grid-column: span 6;">
+        <h3 style="margin-top:0;">Tu plan rápido</h3>
+
+        <form method="post">
+          {% csrf_token %}
+
+          <label>{{ form.categoria.label }}</label>
+          {{ form.categoria }}
+
+          <label>{{ form.dias.label }}</label>
+          {{ form.dias }}
+
+          <label>{{ form.presupuesto.label }}</label>
+          {{ form.presupuesto }}
+
+          <label>{{ form.transporte.label }}</label>
+          {{ form.transporte }}
+
+          <button class="btn" style="width:100%;margin-top:12px;" type="submit">
+            Recomendar destinos
+          </button>
+        </form>
+
+        <small style="display:block;margin-top:10px;color:var(--muted);">
+          * Las recomendaciones se basan en destinos guardados en la base de datos.
+        </small>
+      </div>
+
+    </div>
+
+    <!-- ⭐ RECOMENDACIONES -->
+    {% if recomendaciones %}
+      <h3 style="margin-top:40px;">Recomendaciones para ti</h3>
+
+      {% if tips %}
+        <div class="card" style="margin:12px 0;">
+          <ul style="margin:0;">
+            {% for t in tips %}
+              <li>{{ t }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <div class="grid">
+        {% for d in recomendaciones %}
+          <div class="card card-hover destino-card" style="grid-column: span 4;">
+            {% if d.imagen %}
+              <img src="{{ d.imagen.url }}" alt="{{ d.nombre }}">
+            {% endif %}
+            <h4>{{ d.nombre }}</h4>
+            <p>{{ d.descripcion|truncatewords:18 }}</p>
+            <a class="btn" href="{% url 'destino_detalle' d.id %}">
+              Ver más
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- ✅ CHECKLIST -->
+    <div class="card" style="margin-top:40px;">
+      <h3 style="margin-top:0;">Checklist de viaje</h3>
+
+      <div class="grid">
+        <div style="grid-column: span 4;">
+          <ul>
+            <li>Documento de identidad</li>
+            <li>Agua y snacks</li>
+            <li>Botiquín básico</li>
+          </ul>
+        </div>
+        <div style="grid-column: span 4;">
+          <ul>
+            <li>Repelente</li>
+            <li>Protector solar</li>
+            <li>Gorra / sombrero</li>
+          </ul>
+        </div>
+        <div style="grid-column: span 4;">
+          <ul>
+            <li>Ropa extra</li>
+            <li>Bolsa impermeable</li>
+            <li>Efectivo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // aplicar estilos a selects de Django
+  document.querySelectorAll("select")
+    .forEach(s => s.classList.add("input"));
+</script>
+
+{% endblock %}

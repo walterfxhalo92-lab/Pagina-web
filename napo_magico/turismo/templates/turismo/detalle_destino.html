@@ -1,0 +1,64 @@
+{% extends "turismo/base.html" %}
+
+{% block title %}{{ destino.nombre }} | Napo Mágico{% endblock %}
+
+{% block header_title %}{{ destino.nombre }}{% endblock %}
+{% block header_subtitle %}Detalle del destino turístico{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-7">
+      {% if destino.imagen %}
+        <img src="{{ destino.imagen.url }}" class="img-fluid rounded shadow-sm" style="width:100%; max-height:420px; object-fit:cover;">
+      {% endif %}
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <p><strong>Ubicación:</strong> {{ destino.ubicacion }}</p>
+          <p>{{ destino.descripcion }}</p>
+
+          <a class="btn btn-secondary btn-sm" href="{% url 'destinos' %}">⬅ Volver</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if imagenes %}
+    <h4 class="mt-5 mb-3 fw-bold">Galería</h4>
+    <div class="row g-3">
+      {% for img in imagenes %}
+        <div class="col-6 col-md-3">
+          <img src="{{ img.imagen.url }}" class="img-fluid rounded shadow-sm" style="height:140px; width:100%; object-fit:cover;">
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="card shadow-sm mt-5">
+    <div class="card-body">
+      <h4 class="fw-bold mb-3">Ubicación en el mapa</h4>
+
+      {% if destino.mapa_url %}
+        {% if "google.com/maps/embed?pb=" in destino.mapa_url %}
+          <iframe
+            src="{{ destino.mapa_url }}"
+            width="100%"
+            height="400"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        {% else %}
+          <a class="btn btn-outline-success" href="{{ destino.mapa_url }}" target="_blank" rel="noopener">
+            Ver ubicación en Google Maps
+          </a>
+        {% endif %}
+      {% else %}
+        <p><em>Mapa no disponible.</em></p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

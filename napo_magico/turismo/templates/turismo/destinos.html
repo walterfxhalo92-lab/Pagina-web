@@ -1,0 +1,92 @@
+{% extends "turismo/base.html" %}
+
+{% block title %}Destinos | Napo Mágico{% endblock %}
+
+{% block content %}
+
+<!-- 🟢 HERO -->
+<section class="hero">
+  <div class="container text-center">
+    <h1>Destinos del Napo</h1>
+    <p>Explora por categorías y conoce los atractivos turísticos</p>
+  </div>
+</section>
+
+<!-- 📦 CONTENIDO -->
+<section class="section">
+  <div class="container">
+
+    <!-- 🔍 BUSCADOR PRO -->
+    <div class="card fade-up" style="margin-top:-18px;">
+      <form method="get" class="form-row">
+        <input
+          class="input"
+          type="text"
+          name="q"
+          placeholder="Buscar destino o ubicación..."
+          value="{{ q }}"
+          style="flex:1;"
+        >
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+    </div>
+
+    {% for categoria in categorias %}
+      <h3 class="fw-bold mt-5 mb-3 fade-up">{{ categoria.nombre }}</h3>
+
+      <!-- 🧱 GRID DE DESTINOS -->
+      <div class="grid" style="margin-top:14px;">
+
+        {% for destino in categoria.destinos_filtrados %}
+
+          {% comment %}
+            Rotamos delays automáticamente:
+            1 → delay-1
+            2 → delay-2
+            3 → delay-3
+            0 → delay-4
+          {% endcomment %}
+
+          <div class="
+            card card-hover destino-card fade-up
+            {% if forloop.counter|divisibleby:4 %}
+              delay-4
+            {% elif forloop.counter|divisibleby:3 %}
+              delay-3
+            {% elif forloop.counter|divisibleby:2 %}
+              delay-2
+            {% else %}
+              delay-1
+            {% endif %}
+          "
+          style="grid-column: span 4;">
+
+            {% if destino.imagen %}
+              <img src="{{ destino.imagen.url }}" alt="{{ destino.nombre }}">
+            {% endif %}
+
+            <h4>{{ destino.nombre }}</h4>
+            <p>{{ destino.ubicacion }}</p>
+
+            <div style="margin-top:12px;">
+              <a class="btn" href="{% url 'destino_detalle' destino.pk %}">
+                Ver detalle
+              </a>
+            </div>
+          </div>
+
+        {% empty %}
+          <div class="card fade-up" style="grid-column: span 12;">
+            <p style="margin:0;color:var(--muted);">
+              No hay destinos que coincidan con tu búsqueda.
+            </p>
+          </div>
+        {% endfor %}
+
+      </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "turismo/base.html" %}
+
+{% block title %}Inicio | Napo Mágico{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <h1>Napo Mágico</h1>
+    <p>Descubre cascadas, ríos y cultura viva en la Amazonía ecuatoriana.</p>
+
+    <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn" href="{% url 'destinos' %}">
+        Explorar destinos
+      </a>
+      <a class="btn"
+         href="{% url 'planifica' %}"
+         style="background:#ffffff;color:#198754;">
+        Planifica tu viaje
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTENIDO ===== -->
+<section class="section">
+  <div class="container">
+
+    <!-- Bienvenida -->
+    <div style="text-align:center; margin-bottom:28px;">
+      <h2>Bienvenido</h2>
+      <p>
+        Explora destinos naturales, cultura y experiencias únicas del Napo.
+      </p>
+    </div>
+
+    <!-- Card título Destinos destacados -->
+    <div class="card" style="margin:10px 0 18px;">
+      <div class="form-row" style="align-items:center;">
+        <div style="font-weight:900;">
+          Destinos destacados
+        </div>
+        <div style="color:var(--muted);">
+          Recomendados para empezar tu aventura
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de destinos -->
+    <div class="grid">
+      {% for d in destacados %}
+        <!-- ✅ CAMBIO: col-6 para que la card sea más ancha -->
+        <div class="card card-hover destino-card fade-up col-6
+             {% cycle 'delay-1' 'delay-2' 'delay-3' 'delay-4' %}">
+
+          {% if d.imagen %}
+            <img src="{{ d.imagen.url }}" alt="{{ d.nombre }}">
+          {% endif %}
+
+          <h4>{{ d.nombre }}</h4>
+          <p>{{ d.descripcion|truncatewords:18 }}</p>
+
+          <div style="margin-top:12px;">
+            <a class="btn"
+               href="{% url 'destino_detalle' d.id %}">
+              Ver más
+            </a>
+          </div>
+        </div>
+      {% empty %}
+        <p style="grid-column:span 12; text-align:center;">
+          No hay destinos destacados aún.
+        </p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
